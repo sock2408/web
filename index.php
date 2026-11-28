@@ -195,5 +195,12 @@
                 
             </div>
         </div>
+        <div class="lab-section">
+            <h2>Лаба № 6</h2>
+            <div class="links">
+                <a href="lab6/cookie.php" class="btn"><span class="btn-number">1</span>Использование cookie</a>
+                <a href="lab6/session/page1.php" class="btn"><span class="btn-number">2</span>Использование сессий</a>
+            </div>
+        </div>
 </body>
 </html>

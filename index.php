@@ -202,5 +202,13 @@
                 <a href="lab6/session/page1.php" class="btn"><span class="btn-number">2</span>Использование сессий</a>
             </div>
         </div>
+        <div class="lab-section">
+            <h2>Лаба № 7</h2>
+            <div class="links">
+                <a href="lab7/users.php" class="btn"><span class="btn-number">1</span>Классы (User, SuperUser)</a>
+                <a href="lab7/README.md" class="btn" target="_blank"><span class="btn-number">2</span>Отчет (README.md)</a>
+                <a href="lab7/diagram.png" class="btn" target="_blank"><span class="btn-number">3</span>Диаграмма классов</a>
+            </div>
+        </div>
 </body>
 </html>

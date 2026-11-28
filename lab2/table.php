@@ -1,74 +1,68 @@
-<?php declare(strict_types=1);
-
-// Подключаем функции и данные
-require_once __DIR__ . '/inc/lib.inc.php';
-require_once __DIR__ . '/inc/data.inc.php';
-
-// Обработка формы (если пользователь нажал "Создать")
-$formCols = isset($_POST['cols']) && $_POST['cols'] !== '' ? (int)$_POST['cols'] : $cols;
-$formRows = isset($_POST['rows']) && $_POST['rows'] !== '' ? (int)$_POST['rows'] : $rows;
-$formColor = isset($_POST['color']) ? $_POST['color'] : $color;
-
-?>
+<?php
+	/*
+	ЗАДАНИЕ 1
+	- Создайте две целочисленные переменные $cols и $rows
+	- Присвойте созданным переменным произвольные значения в диапазоне от 1 до 10
+	*/
+	$cols = 5;
+	$rows = 6;
+	?>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Таблица умножения</title>
-  <link rel="stylesheet" href="style.css">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Таблица умножения</title>
+	<style>
+		table {
+			border: 2px solid black;
+			border-collapse: collapse;
+		}
+
+		td {
+			padding: 10px;
+			border: 1px solid black;
+			text-align: center;
+		}
+
+		td.header {
+			background-color: yellow;
+			font-weight: bold;
+		}
+	</style>
 </head>
 <body>
-  <header>
-    <!-- Верхняя часть страницы -->
-    <?php require __DIR__ . '/inc/top.inc.php'; ?>
-    <!-- Верхняя часть страницы -->
-  </header>
-  <section>
-    <!-- Заголовок -->
-    <h1>Таблица умножения</h1>
-    <!-- Заголовок -->
-    <!-- Область основного контента -->
-    <form method="post">
-      <label>Количество колонок: </label>
-      <br>
-      <input name='cols' type='text' value='<?= $formCols ?>'>
-      <br>
-      <label>Количество строк: </label>
-      <br>
-      <input name='rows' type='text' value='<?= $formRows ?>'>
-      <br>
-      <label>Цвет: </label>
-      <br>
-      <input name='color' type='color' value='<?= $formColor ?>' list="listColors">
-      <datalist id="listColors">
-        <option>#ff0000</option>
-        <option>#00ff00</option>
-        <option>#0000ff</option>
-      </datalist>
-      <br>
-      <br>
-      <input type='submit' value='Создать'>
-    </form>
-    <br>
-    <!-- Таблица -->
-    <?php 
-      // Вызов функции отрисовки таблицы с параметрами
-      getTable($formCols, $formRows, $formColor); 
-    ?>
-    <!-- Таблица -->
-    <!-- Область основного контента -->
-  </section>
-  <nav>
-    <!-- Навигация -->
-    <?php require __DIR__ . '/inc/menu.inc.php'; ?>
-    <!-- Навигация -->
-  </nav>
-  <footer>
-    <!-- Нижняя часть страницы -->
-    <?php require __DIR__ . '/inc/bottom.inc.php'; ?>
-    <!-- Нижняя часть страницы -->
-  </footer>
+	<h1>Таблица умножения</h1>
+	<?php
+	/*
+	ЗАДАНИЕ 2
+	- Используя циклы отрисуйте таблицу умножения в виде HTML-таблицы на следующих условиях
+		- Число столбцов должно быть равно значению переменной $cols
+		- Число строк должно быть равно значению переменной $rows
+		- Ячейки на пересечении столбцов и строк должны содержать значения, являющиеся произведением порядковых номеров столбца и строки
+	- Рекомендуется использовать цикл for	
+
+	ЗАДАНИЕ 3
+	- Значения в ячейках первой строки и первого столбца должны быть отрисованы полужирным шрифтом и выровнены по центру ячейки
+	- Фоновый цвет ячеек первой строки и первого столбца должен быть отличным от фонового цвета таблицы
+	*/
+
+	echo '<table>';
+
+	for ($i = 1; $i <= $rows; $i++) {
+		echo '<tr>';
+
+		for ($j = 1; $j <= $cols; $j++) {
+			// Первая строка или первый столбец — выделяем классом header
+			$class = ($i === 1 || $j === 1) ? ' class="header"' : '';
+
+			echo '<td' . $class . '>' . ($i * $j) . '</td>';
+		}
+
+		echo '</tr>';
+	}
+
+	echo '</table>';
+	?>
 </body>
 </html>

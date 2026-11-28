@@ -175,12 +175,21 @@
                 <a href="lab3/date.php" class="btn"><span class="btn-number">2</span>date</a>
                 <a href="lab3/functions.php" class="btn"><span class="btn-number">3</span>functions</a>
                 <a href="lab3/string.php" class="btn"><span class="btn-number">4</span>string</a>                
-    </div>
-             <div class="lab-section">
+            </div>
+        </div>
+        <div class="lab-section">
             <h2>Лаба № 4</h2>
             <div class="links">
                 <a href="lab4/calculator.php" class="btn"><span class="btn-number">1</span>calculator</a>
                 
-    </div>
+            </div>
+        </div>
+        <div class="lab-section">
+            <h2>Лаба № 5</h2>
+            <div class="links">
+                <a href="lab4/calculator.php" class="btn"><span class="btn-number">1</span>calculator</a>
+                
+            </div>
+        </div>
 </body>
 </html>

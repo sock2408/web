@@ -209,5 +209,11 @@
                 <a href="lab7/diagram.png" class="btn" target="_blank"><span class="btn-number">3</span>Диаграмма классов</a>
             </div>
         </div>
+        <div class="lab-section">
+            <h2>Лаба № 8</h2>
+            <div class="links">
+                <a href="lab8/gbook.php" class="btn"><span class="btn-number">1</span>Гостевая книга (MySQL)</a>
+            </div>
+        </div>
 </body>
 </html>

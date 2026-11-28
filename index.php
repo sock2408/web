@@ -181,6 +181,7 @@
             <h2>Лаба № 4</h2>
             <div class="links">
                 <a href="lab4/calculator.php" class="btn"><span class="btn-number">1</span>calculator</a>
+                <a href="lab4/index.php?id=contact" class="btn"><span class="btn-number">4</span>Обратная связь</a>
                 
             </div>
         </div>

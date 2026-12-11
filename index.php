@@ -192,7 +192,7 @@
                 <a href="lab5/file.php" class="btn"><span class="btn-number">1</span>Гостевая книга</a>
                 <a href="lab5/upload.php" class="btn"><span class="btn-number">2</span>Загрузка файлов</a>
                 <a href="lab5/upload/" class="btn"><span class="btn-number">3</span>Галерея</a>
-                <a href="lab4/index.php?id=contact" class="btn"><span class="btn-number">4</span>Обратная связь</a>
+                <a href="lab5/site/index.php" class="btn"><span class="btn-number">4Сайт с формой обратной связи</a>
                 
             </div>
         </div>

@@ -181,8 +181,8 @@
         <div class="lab-section">
             <h2>Лаба № 4</h2>
             <div class="links">
-                <a href="lab4/site/index.php">Сайт с обработкой GET и POST</a>
-                <a href="lab4/site/index.php?id=calc">Онлайн-калькулятор</a>
+                <a href="lab4/site/index.php" class="btn"><span class="btn-number">1</span>Сайт с обработкой GET и POST</a>
+                <a href="lab4/site/index.php?id=calc" class="btn"><span class="btn-number">2</span>Онлайн-калькулятор</a>
                 
             </div>
         </div>

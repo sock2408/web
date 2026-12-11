@@ -175,7 +175,7 @@
                 <a href="lab3/date.php" class="btn"><span class="btn-number">2</span>date</a>
                 <a href="lab3/functions.php" class="btn"><span class="btn-number">3</span>functions</a>
                 <a href="lab3/string.php" class="btn"><span class="btn-number">4</span>string</a>  
-                <a href="lab3/site/index.php">Макет сайта</a>              
+                <a href="lab3/site/index.php" class="btn"><span class="btn-number">4Макет сайта</a>              
             </div>
         </div>
         <div class="lab-section">

@@ -174,7 +174,8 @@
                 <a href="lab3/constants.php" class="btn"><span class="btn-number">1</span>constants</a>
                 <a href="lab3/date.php" class="btn"><span class="btn-number">2</span>date</a>
                 <a href="lab3/functions.php" class="btn"><span class="btn-number">3</span>functions</a>
-                <a href="lab3/strings.php" class="btn"><span class="btn-number">4</span>string</a>  
+                <a href="lab3/strings.php" class="btn"><span class="btn-number">4</span>string</a>
+                <a href="lab3/cot.html" class="btn"><span class="btn-number">4</span>cotiki</a>    
                 <a href="lab3/site/index.php" class="btn"><span class="btn-number">5</span>Макет сайта</a>              
             </div>
         </div>

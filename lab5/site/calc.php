@@ -2,13 +2,13 @@
 <?php
 $num1 = '';
 $num2 = '';
-$operator = '';
+$operator = '+';
 $result = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $num1 = trim($_POST['num1'] ?? '');
     $num2 = trim($_POST['num2'] ?? '');
-    $operator = trim(strip_tags($_POST['operator'] ?? ''));
+    $operator = trim(strip_tags($_POST['operator'] ?? '+'));
 
     if (is_numeric($num1) && is_numeric($num2)) {
         $n1 = (float)$num1;
@@ -51,7 +51,12 @@ if ($result !== '') {
   <br>
   <label>Оператор: </label>
   <br>
-  <input name='operator' type='text' required value="<?=htmlspecialchars($operator)?>">
+  <select name='operator'>
+    <option value='+' <?=$operator === '+' ? 'selected' : ''?>>+</option>
+    <option value='-' <?=$operator === '-' ? 'selected' : ''?>>-</option>
+    <option value='*' <?=$operator === '*' ? 'selected' : ''?>>*</option>
+    <option value='/' <?=$operator === '/' ? 'selected' : ''?>>/</option>
+  </select>
   <br>
   <label>Число 2:</label>
   <br>

@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <form action="<?= htmlspecialchars($_SERVER['REQUEST_URI'], ENT_QUOTES, 'UTF-8') ?>" method="post">
     <p>
         <label for="num1">Число 1</label><br>
-        <input type="text" name="num1" id="num1" value="<?= htmlspecialchars($num1, ENT_QUOTES, 'UTF-8') ?>" required>
+        <input type="number" step="any" name="num1" id="num1" value="<?= htmlspecialchars($num1, ENT_QUOTES, 'UTF-8') ?>" required>
     </p>
 
     <p>
@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <p>
         <label for="num2">Число 2</label><br>
-        <input type="text" name="num2" id="num2" value="<?= htmlspecialchars($num2, ENT_QUOTES, 'UTF-8') ?>" required>
+        <input type="number" step="any" name="num2" id="num2" value="<?= htmlspecialchars($num2, ENT_QUOTES, 'UTF-8') ?>" required>
     </p>
 
     <button type="submit">Считать!</button>

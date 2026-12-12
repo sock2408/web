@@ -1,124 +1,104 @@
 <?php
 declare(strict_types=1);
 
-// Подключаем конфигурацию
 require_once __DIR__ . '/config.php';
 
-/**
- * Устанавливает соединение с базой данных MySQL.
- *
- * @return mysqli Объект соединения.
- */
-function getDbConnection(): mysqli
-{
-    $link = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
-    
-    if (!$link) {
-        die('Ошибка подключения: ' . mysqli_connect_error());
-    }
-    
-    // Установка кодировки
-    mysqli_set_charset($link, DB_CHARSET);
-    
-    return $link;
+// Подключение к базе данных
+$link = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
+
+if (!$link) {
+    die('Ошибка подключения к базе данных: ' . mysqli_connect_error());
 }
 
-$link = getDbConnection();
+mysqli_set_charset($link, DB_CHARSET);
 
-// ЗАДАНИЕ 1: Прием и вставка данных
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = trim($_POST['name'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $msg = trim($_POST['msg'] ?? '');
+// ЗАДАНИЕ 1. Добавление записи
+if ($_SERVER['REQUEST_METHOD'] === 'POST' &&
+    isset($_POST['name'], $_POST['email'], $_POST['msg'])) {
+
+    $name = trim((string)$_POST['name']);
+    $email = trim((string)$_POST['email']);
+    $msg = trim((string)$_POST['msg']);
+
+    $name = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+    $email = htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
+    $msg = htmlspecialchars($msg, ENT_QUOTES, 'UTF-8');
+
+    $name = mysqli_real_escape_string($link, $name);
+    $email = mysqli_real_escape_string($link, $email);
+    $msg = mysqli_real_escape_string($link, $msg);
 
     if ($name !== '' && $email !== '' && $msg !== '') {
-        // Фильтрация данных
-        $nameSafe = htmlspecialchars(mysqli_real_escape_string($link, $name), ENT_QUOTES, 'UTF-8');
-        $emailSafe = htmlspecialchars(mysqli_real_escape_string($link, $email), ENT_QUOTES, 'UTF-8');
-        $msgSafe = htmlspecialchars(mysqli_real_escape_string($link, $msg), ENT_QUOTES, 'UTF-8');
+        $query = "INSERT INTO msgs (name, email, msg)
+                  VALUES ('$name', '$email', '$msg')";
 
-        // SQL-оператор на вставку
-        $query = "INSERT INTO msgs (name, email, msg) VALUES ('$nameSafe', '$emailSafe', '$msgSafe')";
         mysqli_query($link, $query);
-
-        // Перезапрос страницы
-        header('Location: ' . $_SERVER['PHP_SELF']);
-        exit;
     }
+
+    header('Location: ' . $_SERVER['PHP_SELF']);
+    exit;
 }
 
-// ЗАДАНИЕ 3: Удаление записи (GET)
-if (isset($_GET['del'])) {
-    // Фильтрация данных (приводим к целому числу)
-    $id = abs((int)$_GET['del']);
-    
+// ЗАДАНИЕ 3. Удаление записи
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['del'])) {
+
+    $id = (int)$_GET['del'];
+
     if ($id > 0) {
         $query = "DELETE FROM msgs WHERE id = $id";
         mysqli_query($link, $query);
-        
-        // Перезапрос страницы
-        header('Location: ' . $_SERVER['PHP_SELF']);
-        exit;
     }
+
+    header('Location: ' . $_SERVER['PHP_SELF']);
+    exit;
 }
+
+// ЗАДАНИЕ 2. Получение записей
+$query = "SELECT * FROM msgs ORDER BY id DESC";
+$result = mysqli_query($link, $query);
+
+mysqli_close($link);
 ?>
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Гостевая книга</title>
-    <style>
-        .msg-box { border: 1px solid #ccc; padding: 10px; margin-bottom: 15px; border-radius: 5px; }
-        .msg-header { font-size: 0.9em; color: #555; margin-bottom: 10px; }
-        .del-link { color: red; font-size: 0.8em; text-decoration: none; }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гостевая книга</title>
 </head>
 <body>
 
 <h1>Гостевая книга</h1>
 
-<form action="<?= htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8') ?>" method="post">
+<form action="<?= htmlspecialchars($_SERVER['PHP_SELF']) ?>" method="post">
+
     Ваше имя:<br>
     <input type="text" name="name" required><br>
+
     Ваш E-mail:<br>
     <input type="email" name="email" required><br>
+
     Сообщение:<br>
     <textarea name="msg" cols="50" rows="5" required></textarea><br>
+
     <br>
     <input type="submit" value="Добавить!">
+
 </form>
 
-<hr>
-
 <?php
-// ЗАДАНИЕ 2: Выборка и вывод данных
-$query = "SELECT * FROM msgs ORDER BY id DESC";
-$result = mysqli_query($link, $query);
+echo '<p>Записей в гостевой книге: ' . mysqli_num_rows($result) . '</p>';
 
-if ($result) {
-    // Получаем количество рядов
-    $count = mysqli_num_rows($result);
-    echo "<p>Всего сообщений: <strong>{$count}</strong></p>";
+while ($row = mysqli_fetch_assoc($result)) {
+    echo '<hr>';
 
-    // Цикл вывода сообщений
-    while ($row = mysqli_fetch_assoc($result)) {
-        // Так как мы сохраняли данные уже с htmlspecialchars, выводим их как есть
-        echo "<div class='msg-box'>";
-        echo "<div class='msg-header'>";
-        echo "<strong>{$row['name']}</strong> ({$row['email']})";
-        echo "</div>";
-        echo "<p>" . nl2br($row['msg']) . "</p>";
-        
-        // Ссылка на удаление с подтверждением
-        $delUrl = "?del=" . $row['id'];
-        echo "<a href='{$delUrl}' class='del-link' onclick=\"return confirm('Вы уверены, что хотите удалить это сообщение?');\">[Удалить]</a>";
-        echo "</div>";
-    }
+    echo '<p><b>Имя:</b> ' . htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8', false) . '</p>';
+    echo '<p><b>E-mail:</b> ' . htmlspecialchars($row['email'], ENT_QUOTES, 'UTF-8', false) . '</p>';
+    echo '<p><b>Сообщение:</b><br>' . nl2br(htmlspecialchars($row['msg'], ENT_QUOTES, 'UTF-8', false)) . '</p>';
+
+    echo '<a href="?del=' . (int)$row['id'] . '" onclick="return confirm(\'Удалить запись?\')">Удалить</a>';
 }
-
-// Закрываем соединение с БД
-mysqli_close($link);
 ?>
 
 </body>

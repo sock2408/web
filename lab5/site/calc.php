@@ -1,4 +1,4 @@
-<form method="GET">
+<form method="POST">
     <label>Число 1:</label>
     <br>
     <input name="num1" type="number" step="any" required>

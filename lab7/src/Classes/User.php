@@ -4,26 +4,15 @@ declare(strict_types=1);
 namespace App\Classes;
 
 /**
- * Базовый класс, описывающий пользователя.
+ * Класс пользователя.
  */
 class User
 {
-    public string $name;
-    public string $login;
-    private string $password;
-
-    /**
-     * Конструктор класса User.
-     *
-     * @param string $name Имя пользователя.
-     * @param string $login Логин.
-     * @param string $password Пароль.
-     */
-    public function __construct(string $name, string $login, string $password)
-    {
-        $this->name = $name;
-        $this->login = $login;
-        $this->password = $password;
+    public function __construct(
+        public string $name,
+        public string $login,
+        private string $password
+    ) {
     }
 
     /**
@@ -33,14 +22,17 @@ class User
      */
     public function showInfo(): void
     {
-        echo "Имя: {$this->name}, Логин: {$this->login}<br>";
+        echo '<p>Имя: ' . htmlspecialchars($this->name) .
+             ', логин: ' . htmlspecialchars($this->login) . '</p>';
     }
 
     /**
-     * Деструктор класса User. Выводит сообщение об удалении.
+     * Выводит сообщение об удалении пользователя.
+     *
+     * @return void
      */
     public function __destruct()
     {
-        echo "Пользователь {$this->login} удален.<br>";
+        echo '<p>Пользователь ' . htmlspecialchars($this->login) . ' удален.</p>';
     }
 }

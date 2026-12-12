@@ -1,41 +1,37 @@
 <?php
 declare(strict_types=1);
 
-// Используем пространства имен
 use App\Classes\User;
 use App\Classes\SuperUser;
 
-// Реализация автозагрузки классов
-spl_autoload_register(function (string $className): void {
-    $prefix = 'App\\';
-    $baseDir = __DIR__ . '/src/';
+/**
+ * Автоматически загружает классы.
+ *
+ * @param string $class Имя класса
+ * @return void
+ */
+spl_autoload_register(function (string $class): void {
+    $prefix = 'App\\Classes\\';
+    $baseDir = __DIR__ . '/src/Classes/';
 
-    // Проверяем, что класс принадлежит пространству имен App
-    $len = strlen($prefix);
-    if (strncmp($prefix, $className, $len) !== 0) {
-        return;
-    }
+    if (str_starts_with($class, $prefix)) {
+        $className = substr($class, strlen($prefix));
+        $file = $baseDir . $className . '.php';
 
-    $relativeClass = substr($className, $len);
-    $file = $baseDir . str_replace('\\', '/', $relativeClass) . '.php';
-
-    if (file_exists($file)) {
-        require $file;
+        if (file_exists($file)) {
+            require_once $file;
+        }
     }
 });
 
-// Создание объектов
-$user1 = new User('Иван', 'ivan_ivanov', 'pass123');
-$user2 = new User('Петр', 'petr_petrov', 'qwerty');
-$superUser = new SuperUser('Админ', 'admin_root', 'admin123', 'Главный администратор');
+$user1 = new User('Иван', 'ivan', '12345');
+$user2 = new User('Пётр', 'petr', '67890');
+$user3 = new User('Анна', 'anna', 'qwerty');
 
-echo "<h2>Информация о пользователях:</h2>";
 $user1->showInfo();
 $user2->showInfo();
-$superUser->showInfo();
+$user3->showInfo();
 
-echo "<hr><h3>Принудительное удаление объектов (срабатывают деструкторы):</h3>";
-// Принудительно удаляем объекты, чтобы деструкторы сработали прямо сейчас, а не в конце скрипта
-unset($user1);
-unset($user2);
-unset($superUser);
+$user = new SuperUser('Никита', 'admin', '123456', 'Администратор');
+
+$user->showInfo();

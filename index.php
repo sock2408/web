@@ -207,7 +207,7 @@
             <h2>Лаба № 7</h2>
             <div class="links">
                 <a href="lab7/users.php" class="btn"><span class="btn-number">1</span>Классы (User, SuperUser)</a>
-                <a href="lab7/diagram.png" class="btn" target="_blank"><span class="btn-number">3</span>Диаграмма классов</a>
+                <a href="https://plantuml.apps.uni-hamburg.de/png/AqXCpavCJrLGSYmeY8bnpaaiBaujLbAevk9I089a45yXj3Yr22YY00NQUOcvgLOAnIL5cNdf2D6S_FJCF0nXtGAW2UNvHIbm6OIE-FZa_3oWQ6boYGQocJeAA6RfAA2ReOamepWZlzmpBorVGzDAeIm_CmNPz9HKgE78ShN8FWikBKWjGlTUKNvEAZLTgwE0R28XjqFTXt2PhcwD7JWAk6gv0000"class="btn"><span class="btn-number">1</span>Диаграмма классов</a>
             </div>
         </div>
         <div class="lab-section">

@@ -11,21 +11,24 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $operator = trim(strip_tags($_POST['operator'] ?? ''));
 
     if (is_numeric($num1) && is_numeric($num2)) {
+        $n1 = (float)$num1;
+        $n2 = (float)$num2;
+
         switch ($operator) {
             case '+':
-                $result = "$num1 + $num2 = " . ($num1 + $num2);
+                $result = "$n1 + $n2 = " . ($n1 + $n2);
                 break;
             case '-':
-                $result = "$num1 - $num2 = " . ($num1 - $num2);
+                $result = "$n1 - $n2 = " . ($n1 - $n2);
                 break;
             case '*':
-                $result = "$num1 * $num2 = " . ($num1 * $num2);
+                $result = "$n1 * $n2 = " . ($n1 * $n2);
                 break;
             case '/':
-                if ($num2 == 0) {
+                if ($n2 == 0) {
                     $result = 'Деление на ноль запрещено!';
                 } else {
-                    $result = "$num1 / $num2 = " . ($num1 / $num2);
+                    $result = "$n1 / $n2 = " . ($n1 / $n2);
                 }
                 break;
             default:
@@ -41,18 +44,18 @@ if ($result !== '') {
 }
 ?>
 
-<form action="<?=$_SERVER['REQUEST_URI']?>" method="POST">
+<form action="<?=htmlspecialchars($_SERVER['REQUEST_URI'])?>" method="POST">
   <label>Число 1:</label>
   <br>
-  <input name='num1' type='text' value="<?=htmlspecialchars($num1)?>">
+  <input name='num1' type='number' step='any' required value="<?=htmlspecialchars($num1)?>">
   <br>
   <label>Оператор: </label>
   <br>
-  <input name='operator' type='text' value="<?=htmlspecialchars($operator)?>">
+  <input name='operator' type='text' required value="<?=htmlspecialchars($operator)?>">
   <br>
-  <label>Число 2: </label>
+  <label>Число 2:</label>
   <br>
-  <input name='num2' type='text' value="<?=htmlspecialchars($num2)?>">
+  <input name='num2' type='number' step='any' required value="<?=htmlspecialchars($num2)?>">
   <br>
   <br>
   <input type='submit' value='Считать'>

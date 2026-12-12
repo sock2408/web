@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Два котика — Интерактивная векторная анимация</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: #fdf6f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      color: #4a3f45;
+    }
+    .canvas-container {
+      background: linear-gradient(180deg, #fff0f5 0%, #ffe4ec 100%);
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(219, 112, 147, 0.15);
+      overflow: hidden;
+      width: 100%;
+      max-width: 720px;
+      border: 3px solid #fff;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    /* Анимации котиков */
+    @keyframes breathe {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.03); }
+    }
+    @keyframes tailWagLeft {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(8deg); }
+    }
+    @keyframes tailWagRight {
+      0%, 100% { transform: rotate(6deg); }
+      50% { transform: rotate(-8deg); }
+    }
+    @keyframes floatHeart {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.1); }
+    }
+    .cat-body { transform-origin: bottom center; animation: breathe 3s ease-in-out infinite; }
+    .tail-left { transform-origin: 135px 255px; animation: tailWagLeft 2.5s ease-in-out infinite; }
+    .tail-right { transform-origin: 135px 255px; animation: tailWagRight 2.7s ease-in-out infinite; }
+    #love-heart {
+      opacity: 0;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      transform-origin: 360px 110px;
+      animation: floatHeart 2s ease-in-out infinite;
+    }
+
+    /* Панель управления */
+    .controls {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px 25px;
+      margin-top: 20px;
+      width: 100%;
+      max-width: 720px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+    .distance-control {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .distance-control label {
+      font-weight: 700;
+      font-size: 16px;
+      display: block;
+      margin-bottom: 8px;
+      color: #d6336c;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #ff6b8b;
+      cursor: pointer;
+    }
+    .cats-settings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .cat-panel {
+      background: #fafafa;
+      padding: 15px;
+      border-radius: 14px;
+      border: 1px solid #f0e6ea;
+    }
+    .cat-panel h3 {
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: #555;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 6px;
+    }
+    .control-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    select, input[type="color"] {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 4px 8px;
+      background: #fff;
+      cursor: pointer;
+    }
+    input[type="color"] {
+      width: 45px;
+      height: 30px;
+      padding: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="canvas-container">
+  <svg viewBox="0 0 720 360" xmlns="http://w3.org">
+    <!-- Пол / тень -->
+    <ellipse cx="360" cy="310" rx="280" ry="22" fill="#f3d1dc" opacity="0.6"/>
+
+    <!-- Сердечко при сближении -->
+    <g id="love-heart">
+      <path d="M360 130 C360 130 325 102 325 82 C325 68 337 60 348 60 C355 60 360 65 360 65 C360 65 365 60 372 60 C383 60 395 68 395 82 C395 102 360 130 360 130 Z" fill="#ff4d6d"/>
+    </g>
+
+    <!-- ЛЕВЫЙ КОТИК -->
+    <g id="cat-left" transform="translate(80, 30)">
+      <!-- Хвост -->
+      <path class="tail-left cat-fur" d="M100 255 Q50 230 60 175 Q65 150 80 160 Q72 200 110 245 Z" fill="#f4a261"/>
+      <g class="cat-body">
+        <!-- Тело -->
+        <path class="cat-fur" d="M
+          95 270 C95 200 110 170 140 170 C170 170 185 200 185 270 Z" fill="#f4a261"/>
+        <!-- Пузико -->
+        <ellipse cx="145" cy="230" rx="22" ry="32" fill="#fff" opacity="0.6"/>
+        <!-- Лапки -->
+        <ellipse class="cat-fur" cx="125" cy="272" rx="14" ry="8" fill="#f4a261"/>
+        <ellipse class="cat-fur" cx="160" cy="272" rx="14" ry="8" fill="#f4a261"/>
+        <!-- Голова -->
+        <circle class="cat-fur" cx="140" cy="145" r="46" fill="#f4a261"/>
+        <!-- Ушки (обычные) -->
+        <g id="ears-left-normal">
+          <polygon class="cat-fur" points="100,120 95,78 130,103" fill="#f4a261"/>
+          <polygon points="104,115 100,88 123,104" fill="#ffb5a7"/>
+          <polygon class="cat-fur" points="180,120 185,78 150,103" fill="#f4a261"/>
+          <polygon points="176,115 180,88 157,104" fill="#ffb5a7"/>
+        </g>
+        <!-- Ушки (вислоухие) -->
+        <g id="ears-left-folded" style="display:none;">
+          <path class="cat-fur" d="M98 125 Q85 95 122 103 Z" fill="#f4a261"/>
+          <path class="cat-fur" d="M182 125 Q195 95 158 103 Z" fill="#f4a261"/>
+        </g>
+        <!-- Мордочка -->
+        <!-- Обычные глаза -->
+        <g id="eyes-left-normal">
+          <circle cx="126" cy="142" r="5.5" fill="#2b2d42"/>
+          <circle cx="128" cy="140" r="2" fill="#fff"/>
+          <circle cx="162" cy="142" r="5.5" fill="#2b2d42"/>
+          <circle cx="164" cy="140" r="2" fill="#fff"/>
+        </g>
+        <!-- Глаза-сердечки -->
+        <g id="eyes-left-love" style="display:none;">
+          <path d="M126 148 C126 148 119 142 119 138 C119 135 122 133 124 133 C125.5 133 126 134.5 126 134.5 C126 134.5 126.5 133 128 133 C130 133 133 135 133 138 C133 142 126 148 126 148 Z" fill="#ff4d6d"/>
+          <path d="M162 148 C162 148 155 142 155 138 C155 135 158 133 160 133 C161.5 133 162 134.5 162 134.5 C162 134.5 162.5 133 164 133 C166 133 169 135 169 138 C169 142 162 148 162 148 Z" fill="#ff4d6d"/>
+        </g>
+        <!-- Румянец -->
+        <ellipse cx="116" cy="152" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.6"/>
+        <ellipse cx="172" cy="152" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.6"/>
+        <!-- Носик и ротик -->
+        <polygon points="141,150 147,150 144,154" fill="#ff758f"/>
+        <path d="M138 157 Q141 161 144 156 Q147 161 150 157" stroke="#4a3f45" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Усики -->
+        <line x1="95" y1="148" x2="112" y2="150" stroke="#4a3f45" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="95" y1="156" x2="112" y2="155" stroke="#4a3f45" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="176" y1="150" x2="192" y2="148" stroke="#4a3f45" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="176" y1="155" x2="192" y2="156" stroke="#4a3f45" stroke-width="1.5" stroke-linecap="round"/>
+
+        <!-- Аксессуары -->
+        <g id="acc-left-bow" style="display:none;">
+          <polygon points="144,185 130,178 130,192" fill="#e63946"/>
+          <polygon points="144,185 158,178 158,192" fill="#e63946"/>
+          <circle cx="144" cy="185" r="4" fill="#ffb703"/>
+        </g>
+        <g id="acc-left-crown" style="display:none;">
+          <polygon points="124,102 128,84 136,95 144,80 152,95 160,84 164,102" fill="#ffb703" stroke="#fb8500" stroke-width="1.5"/>
+        </g>
+        <g id="acc-left-flower" style="display:none;">
+          <circle cx="108" cy="108" r="5" fill="#ff70a6"/>
+          <circle cx="116" cy="108" r="5" fill="#ff70a6"/>
+          <circle cx="112" cy="102" r="5" fill="#ff70a6"/>
+          <circle cx="112" cy="114" r="5" fill="#ff70a6"/>
+          <circle cx="112" cy="108" r="4" fill="#ffd166"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ПРАВЫЙ КОТИК (зеркально расположен) -->
+    <g id="cat-right" transform="translate(360, 30)">
+      <!-- Хвост -->
+      <path class="tail-right cat-fur" d="M180 255 Q230 230 220 175 Q215 150 200 160 Q208 200 170 245 Z" fill="#8d99ae"/>
+      <g class="cat-body">
+        <!-- Тело -->
+        <path class="cat-fur" d="M95 270 C95 200 110 170 140 170 C170 170 185 200 185 270 Z" fill="#8d99ae"/>
+        <!-- Пузико -->
+        <ellipse cx="135" cy="230" rx="22" ry="32" fill="#fff" opacity="0.6"/>
+        <!-- Лапки -->
+        <ellipse class="cat-fur" cx="120" cy="272" rx="14" ry="8" fill="#8d99ae"/>
+        <ellipse class="cat-fur" cx="155" cy="272" rx="14" ry="8" fill="#8d99ae"/>
+        <!-- Голова -->
+        <circle class="cat-fur" cx="140" cy="145" r="46" fill="#8d99ae"/>
+        <!-- Ушки (обычные) -->
+        <g id="ears-right-normal">
+          <polygon class="cat-fur" points="100,120 95,78 130,103" fill="#8d99ae"/>
+          <polygon points="104,115 100,88 123,104" fill="#ffb5a7"/>
+          <polygon class="cat-fur" points="180,120 185,78 150,103" fill="#8d99ae"/>
+          <polygon points="176,115 180,88 157,104" fill="#ffb5a7"/>
+        </g>
+        <!-- Ушки (вислоухие) -->
+        <g id="ears-right-folded" style="display:none;">
+          <path class="cat-fur" d="M98 125 Q85 95 122 103 Z" fill="#8d99ae"/>
+          <path class="cat-fur" d="M182 125 Q195 95 158 103 Z" fill="#8d99ae"/>
+        </g>
+        <!-- Мордочка -->
+        <!-- Обычные глаза -->
+        <g id="eyes-right-normal">
+          <circle cx="118" cy="142" r="5.5" fill="#2b2d42"/>
+          <circle cx="120" cy="140" r="2" fill="#fff"/>
+          <circle cx="154" cy="142" r="5.5" fill="#2b2d42"/>
+          <circle cx="156" cy="140" r="2" fill="#fff"/>
+        </g>
+        <!-- Глаза-сердечки -->
+        <g id="eyes-right-love" style="display:none;">
+          <path d="M118 148 C118 148 111 142 111 138 C111 135 114 133 116 133 C117.5 133 118 134.5 118 134.5 C118 134.5 118.5 133 120 133 C122 133 125 135 125 138 C125 142 118 148 118 148 Z" fill="#ff4d6d"/>
